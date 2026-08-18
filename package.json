@@ -1,0 +1,11 @@
+{
+  "name": "pkcds",
+  "version": "1.0.0",
+  "description": "PK Central Design System",
+  "keywords": [
+    "CSS"
+  ],
+  "license": "ISC",
+  "author": "Peter Kin",
+  "scripts": {}
+}
