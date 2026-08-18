@@ -7,5 +7,10 @@
   ],
   "license": "ISC",
   "author": "Peter Kin",
-  "scripts": {}
+  "scripts": {
+    "format": "prettier src/ --write"
+  },
+  "dependencies": {
+    "prettier": "^3.9.6"
+  }
 }
