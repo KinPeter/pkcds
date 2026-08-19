@@ -7,10 +7,14 @@
   ],
   "license": "ISC",
   "author": "Peter Kin",
+  "type": "module",
   "scripts": {
+    "build": "node build.js",
+    "dev": "node build.js watch",
     "format": "prettier src/ --write"
   },
-  "dependencies": {
+  "devDependencies": {
+    "lightningcss": "^1.33.0",
     "prettier": "^3.9.6"
   }
 }
