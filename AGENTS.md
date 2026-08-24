@@ -13,7 +13,7 @@ Plain-CSS design system bundled by Lightning CSS into one minified artifact (`di
 ## Commands
 
 - `npm run build` — bundle + minify `src/pkcds.css` → `dist/pkcds.css`
-- `npm run dev` — build, then poll `src/` every 2s and rebuild on change. This is a polling watcher, **not** an HTTP server; view `index.html` directly or with any static server.
+- `npm run dev` — build, then poll `src/` every 2s and rebuild on change. Also starts a static server at http://localhost:5173 with live CSS hot-reload: the served HTML gets an injected script that listens on `/__reload` (Server-Sent Events) and cache-busts the stylesheet link after each rebuild, without a full page reload. The injected script only exists in the served response; `index.html` on disk is never modified.
 - `npm run format` — Prettier over `src/`
 
 No test suite, linter, or CI exists. Verification = `npm run build` succeeds + visually check `index.html` (it links `dist/pkcds.css`, so build before opening).
