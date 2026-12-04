@@ -21,10 +21,13 @@ No test suite, linter, or CI exists. Verification = `npm run build` succeeds + v
 ## Structure
 
 - `src/pkcds.css` — entry point. Feature files are pulled in via `@import url(...)` which lightningcss resolves at build time. New component files must be registered here.
-- Import order matters: reset → variables → typography → components.
+- Import order: reset → colors → variables → typography → scrollbar → components (button, icon-button, forms, loader, cards, widgets, modal, drawer, progress).
+- `index.html` — demo/showcase page for every component; links `dist/pkcds.css`.
+- `build.js` — single-file build script: one-off build, plus `watch` mode (dev server + SSE reload).
 - `dist/` and `.dev/` are gitignored (build output / working notes) — never hand-edit `dist/`.
 
 ## Conventions
 
-- All values come from design tokens in `src/variables.css` (custom properties like `--color-*`, `--space-*`, `--font-size-*`). Never hardcode colors, spacing, or sizes.
-- Component classes: `.component` base + `.component-variant` modifiers (e.g. `.btn` / `.btn-primary`), hover states guarded with `:not(:disabled)` where relevant.
+- Every class and `@keyframes` name carries the `pkc-` prefix to avoid clashes with host apps in microfrontends: `.pkc-component` base + `.pkc-component-variant` modifiers (e.g. `.pkc-btn` / `.pkc-btn-filled`), hover states guarded with `:not(:disabled)` where relevant.
+- Colors must come from `--color-*` tokens (semantic mappings + palette in `src/colors.css`); radii, focus shadow, and the z-index scale live in `src/variables.css`. Never hardcode colors.
+- There are no spacing or typography tokens — sizes are literal values (`rem`/`px`) in component files. Component-scoped custom properties (e.g. the loader's `--multiplier`) are fine.
