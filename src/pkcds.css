@@ -3,3 +3,12 @@
 @import url('./variables.css');
 @import url('./typography.css');
 @import url('./scrollbar.css');
+@import url('./button.css');
+@import url('./icon-button.css');
+@import url('./forms.css');
+@import url('./loader.css');
+@import url('./cards.css');
+@import url('./widgets.css');
+@import url('./modal.css');
+@import url('./drawer.css');
+@import url('./progress.css');

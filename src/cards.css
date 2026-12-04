@@ -1,0 +1,18 @@
+/*
+ * Cards: generic bordered content container.
+ * Translated from start-v4 src/styles/_widget.scss (`.pk-card` part).
+ */
+
+.pk-card {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  padding: 0.5rem;
+  background-color: var(--color-bg-lighter);
+  margin-bottom: 0.5rem;
+  font-size: 0.9rem;
+}
+
+.pk-card a {
+  color: var(--color-text-accent);
+  text-decoration: none;
+}

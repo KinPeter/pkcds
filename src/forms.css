@@ -1,0 +1,80 @@
+/*
+ * Form inputs: `label.pk-input` wrapper + `input/select/textarea.pk-input`.
+ * Translated from start-v4 src/styles/_forms.scss (SCSS nesting flattened).
+ * Child classes are prefixed to stay clash-free:
+ * `.pk-input-asterisk`, `.pk-input-error`, `.pk-input-error-placeholder`,
+ * `.pk-input-disabled`.
+ */
+
+label.pk-input {
+  color: var(--color-text);
+  font-size: 0.875rem;
+  font-weight: 500;
+  display: block;
+}
+
+label.pk-input .pk-input-asterisk,
+label.pk-input .pk-input-error {
+  color: var(--color-error);
+  font-weight: 300;
+}
+
+label.pk-input .pk-input-error-placeholder {
+  height: 1.1875rem;
+}
+
+label.pk-input.pk-input-disabled {
+  color: var(--color-text-disabled);
+}
+
+label.pk-input.pk-input-disabled .pk-input-asterisk {
+  color: var(--color-text-disabled);
+}
+
+input.pk-input,
+select.pk-input,
+textarea.pk-input {
+  background-color: var(--color-bg-lighter);
+  color: var(--color-text);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-default);
+  height: 2.25rem;
+  padding: 0 1rem;
+  margin-top: 0.25rem;
+  display: block;
+}
+
+input.pk-input:focus,
+select.pk-input:focus,
+textarea.pk-input:focus {
+  outline: none;
+  box-shadow: var(--focus-box-shadow);
+}
+
+input.pk-input:disabled,
+select.pk-input:disabled,
+textarea.pk-input:disabled {
+  color: var(--color-text-disabled);
+  cursor: not-allowed;
+}
+
+input.pk-input.pk-input-error,
+select.pk-input.pk-input-error,
+textarea.pk-input.pk-input-error {
+  border-color: var(--color-error);
+  color: var(--color-text);
+}
+
+select.pk-input {
+  appearance: none; /* Remove default arrow */
+  -webkit-appearance: none;
+  -moz-appearance: none;
+}
+
+textarea.pk-input {
+  height: unset;
+  width: 100%;
+  max-width: 100%;
+  min-width: 100%;
+  padding: 0.75rem;
+}

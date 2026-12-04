@@ -1,0 +1,112 @@
+/*
+ * Drawer: slide-in panel from the left with blurred backdrop.
+ * Translated from start-v4 drawer.component.ts inline styles
+ * (SCSS nesting flattened; classes prefixed).
+ * Usage: add `.pk-drawer-enabled` to show, `.pk-drawer-open` to slide in,
+ * and a size class `.pk-drawer-sm` / `-md` / `-lg`.
+ * The backdrop uses its own `.pk-drawer-backdrop` + `-open` classes.
+ * Note: start-v4 used `position: absolute` (its app never scrolled);
+ * this port uses `fixed` so the drawer is independent of page scroll.
+ */
+
+.pk-drawer-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 100vh;
+  width: 100vw;
+  background-color: var(--color-bg-opaque);
+  backdrop-filter: blur(3px);
+  z-index: var(--backdrop-z-index);
+  display: none;
+}
+
+.pk-drawer-backdrop.pk-drawer-backdrop-open {
+  display: block;
+}
+
+.pk-drawer {
+  position: fixed;
+  top: 0;
+  left: -1000px;
+  width: 100vw;
+  height: 100vh;
+  overflow-y: auto;
+  z-index: var(--popup-content-z-index);
+  background-color: var(--color-bg);
+  border-right: 1px solid var(--color-border);
+  box-shadow: 0 2px 8px 0 var(--color-black);
+  padding: 0.2rem 1rem 1rem;
+  transition:
+    left 0.2s ease-in-out,
+    width 0.2s ease-in-out;
+  display: none;
+}
+
+.pk-drawer.pk-drawer-enabled {
+  display: block;
+}
+
+.pk-drawer.pk-drawer-sm {
+  left: -370px;
+}
+
+@media screen and (min-width: 350px) {
+  .pk-drawer.pk-drawer-sm {
+    width: 350px;
+  }
+}
+
+.pk-drawer.pk-drawer-md {
+  left: -670px;
+}
+
+@media screen and (min-width: 650px) {
+  .pk-drawer.pk-drawer-md {
+    width: 650px;
+  }
+}
+
+.pk-drawer.pk-drawer-lg {
+  left: -920px;
+}
+
+@media screen and (min-width: 900px) {
+  .pk-drawer.pk-drawer-lg {
+    width: 900px;
+  }
+}
+
+.pk-drawer.pk-drawer-open {
+  left: 0;
+}
+
+.pk-drawer-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-right: -0.7rem;
+}
+
+.pk-drawer-header h1 {
+  margin-top: 0.35rem;
+}
+
+.pk-drawer-header > div {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.pk-drawer-header button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-text-disabled);
+  font-size: 1.75rem;
+  padding: 0.5rem;
+  border-radius: 50%;
+}
+
+.pk-drawer-header button:hover {
+  color: var(--color-text);
+}

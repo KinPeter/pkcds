@@ -1,0 +1,103 @@
+/*
+ * Buttons: .pk-btn base + variant modifiers.
+ * Translated from start-v4 pk-button.component.ts inline styles
+ * (SCSS nesting flattened, `.pressed` class → `:active` via transform,
+ * disabled hover overrides → `:not(:disabled)` guards).
+ * Focus ring comes from the global `*:focus-visible` rule in reset.css.
+ */
+
+.pk-btn {
+  background-color: var(--color-bg);
+  color: var(--color-white);
+  font-weight: 700;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-default);
+  height: 2.25rem;
+  padding: 0 1.5rem;
+  display: block;
+  cursor: pointer;
+}
+
+.pk-btn:hover:not(:disabled) {
+  background-color: var(--color-border);
+}
+
+.pk-btn:disabled {
+  color: var(--color-text-disabled);
+  cursor: not-allowed;
+}
+
+.pk-btn:active {
+  transform: translateY(1px);
+}
+
+/* Variants */
+
+.pk-btn-filled {
+  border: none;
+  background-color: var(--color-primary);
+}
+
+.pk-btn-filled:hover:not(:disabled) {
+  background-color: var(--color-primary-hover);
+}
+
+.pk-btn-filled:disabled {
+  background-color: var(--color-bg);
+}
+
+.pk-btn-outline {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+.pk-btn-outline:hover:not(:disabled) {
+  background-color: var(--color-primary-outline-hover);
+}
+
+.pk-btn-outline:disabled {
+  color: var(--color-text-disabled);
+}
+
+.pk-btn-subtle {
+  background-color: transparent;
+  color: var(--color-primary);
+  border: none;
+}
+
+.pk-btn-subtle:hover:not(:disabled) {
+  background-color: var(--color-primary-outline-hover);
+}
+
+.pk-btn-subtle:disabled {
+  color: var(--color-text-disabled);
+}
+
+.pk-btn-link {
+  background-color: transparent;
+  color: var(--color-primary);
+  border: none;
+}
+
+.pk-btn-link:hover:not(:disabled) {
+  text-decoration: underline;
+}
+
+.pk-btn-link:disabled {
+  color: var(--color-text-disabled);
+}
+
+/* Modifiers */
+
+.pk-btn-icon-prefix {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding-left: 1rem;
+}
+
+.pk-btn-loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}

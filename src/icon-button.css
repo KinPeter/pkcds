@@ -1,0 +1,130 @@
+/*
+ * Icon buttons: .pk-icon-btn base + variant modifiers.
+ * Translated from start-v4 pk-icon-button.component.ts inline styles
+ * (SCSS nesting flattened, `.pressed` class → `:active` via transform,
+ * disabled hover overrides → `:not(:disabled)` guards).
+ * The `accent` class of the original becomes the combinable
+ * `.pk-icon-btn-accent` modifier.
+ *
+ * Sizing follows the icon: buttons are `width/height: auto` + padding,
+ * so a contextual card-footer button is simply the default variant
+ * with a smaller (~1rem) icon inside, while standalone actions use
+ * ~1.5rem icons.
+ */
+
+.pk-icon-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: auto;
+  width: auto;
+  padding: 0.375rem;
+  border: 1px solid transparent;
+  border-radius: 50%;
+  background: none;
+  color: var(--color-text);
+  cursor: pointer;
+}
+
+.pk-icon-btn:hover:not(:disabled) {
+  background-color: var(--color-border);
+}
+
+.pk-icon-btn:disabled {
+  color: var(--color-text-disabled);
+  cursor: not-allowed;
+}
+
+.pk-icon-btn:active {
+  transform: translateY(1px);
+}
+
+/* Variants */
+
+.pk-icon-btn-filled {
+  border: 1px solid transparent;
+  background-color: var(--color-primary);
+}
+
+.pk-icon-btn-filled:hover:not(:disabled) {
+  background-color: var(--color-primary-hover);
+}
+
+.pk-icon-btn-filled:disabled {
+  background-color: var(--color-bg);
+}
+
+.pk-icon-btn-outline {
+  border-width: 1px;
+  border-style: solid;
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+.pk-icon-btn-outline:hover:not(:disabled) {
+  background-color: var(--color-primary-outline-hover);
+}
+
+.pk-icon-btn-outline:disabled {
+  color: var(--color-text-disabled);
+  border-color: var(--color-text-disabled);
+}
+
+.pk-icon-btn-subtle {
+  background-color: transparent;
+  color: var(--color-primary);
+  border: 1px solid transparent;
+}
+
+.pk-icon-btn-subtle:hover:not(:disabled) {
+  background-color: var(--color-primary-outline-hover);
+}
+
+.pk-icon-btn-subtle:disabled {
+  color: var(--color-text-disabled);
+}
+
+.pk-icon-btn-ghost {
+  background-color: transparent;
+  color: var(--color-text);
+  border: 1px solid transparent;
+}
+
+.pk-icon-btn-ghost:hover:not(:disabled) {
+  color: var(--color-primary-light);
+}
+
+.pk-icon-btn-ghost:disabled {
+  color: var(--color-text-disabled);
+}
+
+/* Accent modifier: combinable with the variants above */
+
+.pk-icon-btn-accent.pk-icon-btn-filled {
+  background-color: var(--color-accent);
+}
+
+.pk-icon-btn-accent.pk-icon-btn-filled:hover:not(:disabled) {
+  background-color: var(--color-accent-hover);
+}
+
+.pk-icon-btn-accent.pk-icon-btn-outline {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+
+.pk-icon-btn-accent.pk-icon-btn-outline:hover:not(:disabled) {
+  background-color: var(--color-accent-outline-hover);
+}
+
+.pk-icon-btn-accent.pk-icon-btn-subtle {
+  color: var(--color-accent);
+}
+
+.pk-icon-btn-accent.pk-icon-btn-subtle:hover:not(:disabled) {
+  background-color: var(--color-accent-outline-hover);
+}
+
+.pk-icon-btn-accent.pk-icon-btn-ghost:hover:not(:disabled) {
+  color: var(--color-accent-light);
+}
