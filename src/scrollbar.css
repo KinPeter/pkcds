@@ -1,0 +1,46 @@
+/*
+ * Scrollbar styles: thin scrollbars, primary thumb on the page,
+ * accent thumb inside scrollable elements.
+ * Translated from start-v4 src/styles/_scrollbar.scss
+ * (SCSS $variables → CSS custom properties).
+ */
+
+:root {
+  --scrollbar-bg: var(--color-body);
+  --scrollbar-bg-inner: var(--color-bg);
+  --scrollbar-thumb: var(--color-primary);
+  --scrollbar-thumb-inner: var(--color-info);
+}
+
+body,
+html {
+  scrollbar-width: thin;
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-bg);
+}
+
+body * {
+  scrollbar-width: thin;
+  scrollbar-color: var(--scrollbar-thumb-inner) var(--scrollbar-bg-inner);
+}
+
+/* Works on Chrome/Edge/Safari */
+*::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+body::-webkit-scrollbar-track {
+  background: var(--scrollbar-bg);
+  border-radius: 4px;
+}
+body *::-webkit-scrollbar-track {
+  background: var(--scrollbar-bg-inner);
+  border-radius: 4px;
+}
+body::-webkit-scrollbar-thumb {
+  background-color: var(--scrollbar-thumb);
+  border-radius: 2px;
+}
+body *::-webkit-scrollbar-thumb {
+  background-color: var(--scrollbar-thumb-inner);
+  border-radius: 2px;
+}
