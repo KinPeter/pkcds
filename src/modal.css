@@ -6,7 +6,7 @@
  * in start-v4 and is not part of this style-only port.
  */
 
-.pk-modal-backdrop {
+.pkc-modal-backdrop {
   position: fixed;
   top: 0;
   left: 0;
@@ -19,7 +19,7 @@
   z-index: var(--modal-backdrop-z-index);
 }
 
-.pk-modal {
+.pkc-modal {
   position: relative;
   background: var(--color-bg);
   z-index: var(--modal-z-index);
@@ -31,7 +31,7 @@
 }
 
 @media (min-width: 768px) {
-  .pk-modal {
+  .pkc-modal {
     margin-top: 3rem;
     padding: 1.5rem;
     border-radius: var(--radius-default);
@@ -41,12 +41,12 @@
     max-height: calc(100% - 6rem);
     -ms-overflow-style: none;
   }
-  .pk-modal::-webkit-scrollbar {
+  .pkc-modal::-webkit-scrollbar {
     display: none;
   }
 }
 
-.pk-modal-close-btn {
+.pkc-modal-close-btn {
   position: absolute;
   top: 0.5rem;
   right: 0.5rem;

@@ -1,39 +1,39 @@
 /*
- * Form inputs: `label.pk-input` wrapper + `input/select/textarea.pk-input`.
+ * Form inputs: `label.pkc-input` wrapper + `input/select/textarea.pkc-input`.
  * Translated from start-v4 src/styles/_forms.scss (SCSS nesting flattened).
  * Child classes are prefixed to stay clash-free:
- * `.pk-input-asterisk`, `.pk-input-error`, `.pk-input-error-placeholder`,
- * `.pk-input-disabled`.
+ * `.pkc-input-asterisk`, `.pkc-input-error`, `.pkc-input-error-placeholder`,
+ * `.pkc-input-disabled`.
  */
 
-label.pk-input {
+label.pkc-input {
   color: var(--color-text);
   font-size: 0.875rem;
   font-weight: 500;
   display: block;
 }
 
-label.pk-input .pk-input-asterisk,
-label.pk-input .pk-input-error {
+label.pkc-input .pkc-input-asterisk,
+label.pkc-input .pkc-input-error {
   color: var(--color-error);
   font-weight: 300;
 }
 
-label.pk-input .pk-input-error-placeholder {
+label.pkc-input .pkc-input-error-placeholder {
   height: 1.1875rem;
 }
 
-label.pk-input.pk-input-disabled {
+label.pkc-input.pkc-input-disabled {
   color: var(--color-text-disabled);
 }
 
-label.pk-input.pk-input-disabled .pk-input-asterisk {
+label.pkc-input.pkc-input-disabled .pkc-input-asterisk {
   color: var(--color-text-disabled);
 }
 
-input.pk-input,
-select.pk-input,
-textarea.pk-input {
+input.pkc-input,
+select.pkc-input,
+textarea.pkc-input {
   background-color: var(--color-bg-lighter);
   color: var(--color-text);
   border: 1px solid var(--color-border);
@@ -44,34 +44,34 @@ textarea.pk-input {
   display: block;
 }
 
-input.pk-input:focus,
-select.pk-input:focus,
-textarea.pk-input:focus {
+input.pkc-input:focus,
+select.pkc-input:focus,
+textarea.pkc-input:focus {
   outline: none;
   box-shadow: var(--focus-box-shadow);
 }
 
-input.pk-input:disabled,
-select.pk-input:disabled,
-textarea.pk-input:disabled {
+input.pkc-input:disabled,
+select.pkc-input:disabled,
+textarea.pkc-input:disabled {
   color: var(--color-text-disabled);
   cursor: not-allowed;
 }
 
-input.pk-input.pk-input-error,
-select.pk-input.pk-input-error,
-textarea.pk-input.pk-input-error {
+input.pkc-input.pkc-input-error,
+select.pkc-input.pkc-input-error,
+textarea.pkc-input.pkc-input-error {
   border-color: var(--color-error);
   color: var(--color-text);
 }
 
-select.pk-input {
+select.pkc-input {
   appearance: none; /* Remove default arrow */
   -webkit-appearance: none;
   -moz-appearance: none;
 }
 
-textarea.pk-input {
+textarea.pkc-input {
   height: unset;
   width: 100%;
   max-width: 100%;

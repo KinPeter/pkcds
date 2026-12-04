@@ -1,14 +1,14 @@
 /*
  * Loader: 4-dot ellipsis animation.
  * Translated from start-v4 pk-loader.component.ts inline styles.
- * Usage: <div class="pk-loader pk-loader-sm">
- *          <div class="pk-loader-dot"></div> ×4
+ * Usage: <div class="pkc-loader pkc-loader-sm">
+ *          <div class="pkc-loader-dot"></div> ×4
  *        </div>
  * Color follows `currentColor`. Size via the size modifier classes
  * (which set `--multiplier`), or set `--multiplier` directly.
  */
 
-.pk-loader {
+.pkc-loader {
   --ellipsis-size: 13.33333px;
   --animation-base: 8px;
   --multiplier: 1;
@@ -19,23 +19,23 @@
   height: calc(16px * var(--multiplier));
 }
 
-.pk-loader-xs {
+.pkc-loader-xs {
   --multiplier: 0.3;
 }
 
-.pk-loader-sm {
+.pkc-loader-sm {
   --multiplier: 0.5;
 }
 
-.pk-loader-md {
+.pkc-loader-md {
   --multiplier: 1;
 }
 
-.pk-loader-lg {
+.pkc-loader-lg {
   --multiplier: 2;
 }
 
-.pk-loader-dot {
+.pkc-loader-dot {
   position: absolute;
   width: calc(var(--ellipsis-size) * var(--multiplier));
   height: calc(var(--ellipsis-size) * var(--multiplier));
@@ -44,27 +44,27 @@
   animation-timing-function: cubic-bezier(0, 1, 1, 0);
 }
 
-.pk-loader-dot:nth-child(1) {
+.pkc-loader-dot:nth-child(1) {
   left: calc(var(--animation-base) * var(--multiplier) * 1);
-  animation: pk-loader-ellipsis-1 0.6s infinite;
+  animation: pkc-loader-ellipsis-1 0.6s infinite;
 }
 
-.pk-loader-dot:nth-child(2) {
+.pkc-loader-dot:nth-child(2) {
   left: calc(var(--animation-base) * var(--multiplier) * 1);
-  animation: pk-loader-ellipsis-2 0.6s infinite;
+  animation: pkc-loader-ellipsis-2 0.6s infinite;
 }
 
-.pk-loader-dot:nth-child(3) {
+.pkc-loader-dot:nth-child(3) {
   left: calc(var(--animation-base) * var(--multiplier) * 4);
-  animation: pk-loader-ellipsis-2 0.6s infinite;
+  animation: pkc-loader-ellipsis-2 0.6s infinite;
 }
 
-.pk-loader-dot:nth-child(4) {
+.pkc-loader-dot:nth-child(4) {
   left: calc(var(--animation-base) * var(--multiplier) * 7);
-  animation: pk-loader-ellipsis-3 0.6s infinite;
+  animation: pkc-loader-ellipsis-3 0.6s infinite;
 }
 
-@keyframes pk-loader-ellipsis-1 {
+@keyframes pkc-loader-ellipsis-1 {
   0% {
     transform: scale(0);
   }
@@ -73,7 +73,7 @@
   }
 }
 
-@keyframes pk-loader-ellipsis-3 {
+@keyframes pkc-loader-ellipsis-3 {
   0% {
     transform: scale(1);
   }
@@ -82,7 +82,7 @@
   }
 }
 
-@keyframes pk-loader-ellipsis-2 {
+@keyframes pkc-loader-ellipsis-2 {
   0% {
     transform: translate(0, 0);
   }

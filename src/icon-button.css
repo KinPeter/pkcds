@@ -1,10 +1,10 @@
 /*
- * Icon buttons: .pk-icon-btn base + variant modifiers.
+ * Icon buttons: .pkc-icon-btn base + variant modifiers.
  * Translated from start-v4 pk-icon-button.component.ts inline styles
  * (SCSS nesting flattened, `.pressed` class → `:active` via transform,
  * disabled hover overrides → `:not(:disabled)` guards).
  * The `accent` class of the original becomes the combinable
- * `.pk-icon-btn-accent` modifier.
+ * `.pkc-icon-btn-accent` modifier.
  *
  * Sizing follows the icon: buttons are `width/height: auto` + padding,
  * so a contextual card-footer button is simply the default variant
@@ -12,7 +12,7 @@
  * ~1.5rem icons.
  */
 
-.pk-icon-btn {
+.pkc-icon-btn {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -26,105 +26,105 @@
   cursor: pointer;
 }
 
-.pk-icon-btn:hover:not(:disabled) {
+.pkc-icon-btn:hover:not(:disabled) {
   background-color: var(--color-border);
 }
 
-.pk-icon-btn:disabled {
+.pkc-icon-btn:disabled {
   color: var(--color-text-disabled);
   cursor: not-allowed;
 }
 
-.pk-icon-btn:active {
+.pkc-icon-btn:active {
   transform: translateY(1px);
 }
 
 /* Variants */
 
-.pk-icon-btn-filled {
+.pkc-icon-btn-filled {
   border: 1px solid transparent;
   background-color: var(--color-primary);
 }
 
-.pk-icon-btn-filled:hover:not(:disabled) {
+.pkc-icon-btn-filled:hover:not(:disabled) {
   background-color: var(--color-primary-hover);
 }
 
-.pk-icon-btn-filled:disabled {
+.pkc-icon-btn-filled:disabled {
   background-color: var(--color-bg);
 }
 
-.pk-icon-btn-outline {
+.pkc-icon-btn-outline {
   border-width: 1px;
   border-style: solid;
   border-color: var(--color-primary);
   color: var(--color-primary);
 }
 
-.pk-icon-btn-outline:hover:not(:disabled) {
+.pkc-icon-btn-outline:hover:not(:disabled) {
   background-color: var(--color-primary-outline-hover);
 }
 
-.pk-icon-btn-outline:disabled {
+.pkc-icon-btn-outline:disabled {
   color: var(--color-text-disabled);
   border-color: var(--color-text-disabled);
 }
 
-.pk-icon-btn-subtle {
+.pkc-icon-btn-subtle {
   background-color: transparent;
   color: var(--color-primary);
   border: 1px solid transparent;
 }
 
-.pk-icon-btn-subtle:hover:not(:disabled) {
+.pkc-icon-btn-subtle:hover:not(:disabled) {
   background-color: var(--color-primary-outline-hover);
 }
 
-.pk-icon-btn-subtle:disabled {
+.pkc-icon-btn-subtle:disabled {
   color: var(--color-text-disabled);
 }
 
-.pk-icon-btn-ghost {
+.pkc-icon-btn-ghost {
   background-color: transparent;
   color: var(--color-text);
   border: 1px solid transparent;
 }
 
-.pk-icon-btn-ghost:hover:not(:disabled) {
+.pkc-icon-btn-ghost:hover:not(:disabled) {
   color: var(--color-primary-light);
 }
 
-.pk-icon-btn-ghost:disabled {
+.pkc-icon-btn-ghost:disabled {
   color: var(--color-text-disabled);
 }
 
 /* Accent modifier: combinable with the variants above */
 
-.pk-icon-btn-accent.pk-icon-btn-filled {
+.pkc-icon-btn-accent.pkc-icon-btn-filled {
   background-color: var(--color-accent);
 }
 
-.pk-icon-btn-accent.pk-icon-btn-filled:hover:not(:disabled) {
+.pkc-icon-btn-accent.pkc-icon-btn-filled:hover:not(:disabled) {
   background-color: var(--color-accent-hover);
 }
 
-.pk-icon-btn-accent.pk-icon-btn-outline {
+.pkc-icon-btn-accent.pkc-icon-btn-outline {
   border-color: var(--color-accent);
   color: var(--color-accent);
 }
 
-.pk-icon-btn-accent.pk-icon-btn-outline:hover:not(:disabled) {
+.pkc-icon-btn-accent.pkc-icon-btn-outline:hover:not(:disabled) {
   background-color: var(--color-accent-outline-hover);
 }
 
-.pk-icon-btn-accent.pk-icon-btn-subtle {
+.pkc-icon-btn-accent.pkc-icon-btn-subtle {
   color: var(--color-accent);
 }
 
-.pk-icon-btn-accent.pk-icon-btn-subtle:hover:not(:disabled) {
+.pkc-icon-btn-accent.pkc-icon-btn-subtle:hover:not(:disabled) {
   background-color: var(--color-accent-outline-hover);
 }
 
-.pk-icon-btn-accent.pk-icon-btn-ghost:hover:not(:disabled) {
+.pkc-icon-btn-accent.pkc-icon-btn-ghost:hover:not(:disabled) {
   color: var(--color-accent-light);
 }

@@ -3,8 +3,8 @@
  * and centered percentage text.
  * Translated from start-v4 pk-circular-progress.component.ts inline
  * styles; classes renamed to avoid clashes (.background →
- * .pk-progress-track, .progress → .pk-progress-bar,
- * .percentage-text → .pk-progress-text).
+ * .pkc-progress-track, .progress → .pkc-progress-bar,
+ * .percentage-text → .pkc-progress-text).
  *
  * The SVG geometry was computed in TypeScript in start-v4, so consumers
  * build the markup and calculate the dash values themselves:
@@ -13,33 +13,33 @@
  *   stroke-dashoffset = circumference - (percentage / 100) * circumference
  *
  * Usage:
- *   <svg class="pk-progress-circle" width="W" height="W" viewBox="0 0 W W">
- *     <circle class="pk-progress-track" cx="…" cy="…" r="r"
+ *   <svg class="pkc-progress-circle" width="W" height="W" viewBox="0 0 W W">
+ *     <circle class="pkc-progress-track" cx="…" cy="…" r="r"
  *             stroke-width="sw" fill="none" />
- *     <circle class="pk-progress-bar" cx="…" cy="…" r="r" stroke-width="sw"
+ *     <circle class="pkc-progress-bar" cx="…" cy="…" r="r" stroke-width="sw"
  *             fill="none" stroke-dasharray="C" stroke-dashoffset="O" />
- *     <text class="pk-progress-text" x="…" y="…" font-size="Fs">65%</text>
+ *     <text class="pkc-progress-text" x="…" y="…" font-size="Fs">65%</text>
  *   </svg>
  *
  * The `stroke-dashoffset` transition makes percentage changes animate.
  */
 
-.pk-progress-circle {
+.pkc-progress-circle {
   display: inline-block;
   transform: rotate(-90deg); /* Start the progress from the top */
 }
 
-.pk-progress-track {
+.pkc-progress-track {
   stroke: var(--color-dark-5);
 }
 
-.pk-progress-bar {
+.pkc-progress-bar {
   stroke: var(--color-primary);
   transition: stroke-dashoffset 0.35s;
   transform-origin: 50% 50%;
 }
 
-.pk-progress-text {
+.pkc-progress-text {
   text-anchor: middle;
   dominant-baseline: middle;
   fill: var(--color-primary);
