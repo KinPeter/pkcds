@@ -16,7 +16,12 @@ Plain-CSS design system bundled by Lightning CSS into one minified artifact (`di
 - `npm run dev` — build, then poll `src/` every 2s and rebuild on change. Also starts a static server at http://localhost:5173 with live CSS hot-reload: the served HTML gets an injected script that listens on `/__reload` (Server-Sent Events) and cache-busts the stylesheet link after each rebuild, without a full page reload. The injected script only exists in the served response; `index.html` on disk is never modified.
 - `npm run format` — Prettier over `src/`
 
-No test suite, linter, or CI exists. Verification = `npm run build` succeeds + visually check `index.html` (it links `dist/pkcds.css`, so build before opening).
+No test suite or linter exists. Verification = `npm run build` succeeds + visually check `index.html` (it links `dist/pkcds.css`, so build before opening). The only CI is the tag-driven release workflow (see Deployment below).
+
+## Deployment
+
+- Releases are tag-driven: pushing a `v*` tag (matching the `package.json` version) triggers `.github/workflows/release.yml`, which builds the bundle and attaches it to a GitHub Release. No npm publish — the release asset *is* the artifact. The workflow's last step prints the versioned URL in the job summary and log.
+- Hosts consume it with a tag-pinned stylesheet link, e.g. `https://github.com/KinPeter/pkcds/releases/download/v1.0.0/pkcds.css`. The asset filename is stable (`pkcds.css`); the version lives in the tag, so hosts pin an exact version and never upgrade implicitly.
 
 ## Structure
 
