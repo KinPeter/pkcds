@@ -37,11 +37,49 @@ jobs:
       - run: npm run build
 
       # The asset keeps a stable filename, so host URLs differ only in
-      # the tag: .../releases/download/v1.0.0/pkcds.css
+      # the tag: .../releases/download/v1.0.0/pkcds.css. Re-pushing an
+      # existing tag must not die on "release already exists" — that's
+      # the reset ritual, so update the asset instead of failing.
       - name: Create release
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "$GITHUB_REF_NAME" dist/pkcds.css --generate-notes
+        run: |
+          if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
+            echo "Release $GITHUB_REF_NAME already exists — updating its asset."
+            gh release upload "$GITHUB_REF_NAME" dist/pkcds.css --clobber
+          else
+            gh release create "$GITHUB_REF_NAME" dist/pkcds.css --generate-notes
+          fi
+
+      # Mirror the artifact to Peti's FTP server: one folder per tag, so the
+      # versioned URL has the same shape as the GitHub release one. Plain FTP
+      # is tried first; if the server demands TLS, retry with explicit FTPS
+      # and log which one worked. Skips itself until FTP_SERVER is set.
+      - name: Deploy to FTP
+        env:
+          FTP_SERVER: ${{ vars.FTP_SERVER }}
+          FTP_FOLDER: ${{ vars.FTP_FOLDER }}
+          FTP_USER: ${{ secrets.FTP_USER }}
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+        run: |
+          if [ -z "$FTP_SERVER" ]; then
+            echo "FTP_SERVER variable not set — skipping FTP deploy."
+            exit 0
+          fi
+          # Tolerate an ftp:// prefix on the host and a trailing slash on the folder.
+          server="${FTP_SERVER#*://}"
+          folder="${FTP_FOLDER%/}"
+          url="ftp://${server}/${folder}/${GITHUB_REF_NAME}/pkcds.css"
+          if curl --fail --ftp-create-dirs -T dist/pkcds.css --user "${FTP_USER}:${FTP_PASSWORD}" "$url"; then
+            proto="ftp"
+          elif curl --fail --ssl-reqd --ftp-create-dirs -T dist/pkcds.css --user "${FTP_USER}:${FTP_PASSWORD}" "$url"; then
+            proto="ftps"
+          else
+            echo "FTP deploy failed: plain FTP and explicit FTPS both refused." >&2
+            exit 1
+          fi
+          echo "Deployed to FTP ($proto): $url"
+          echo "Deployed to FTP ($proto): $url" >> "$GITHUB_STEP_SUMMARY"
 
       # Hand back the versioned URL hosts pin, so the run ends with it.
       - name: Print versioned artifact URL
