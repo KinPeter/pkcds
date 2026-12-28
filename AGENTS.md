@@ -22,6 +22,7 @@ No test suite or linter exists. Verification = `npm run build` succeeds + visual
 
 - Releases are tag-driven: pushing a `v*` tag (matching the `package.json` version) triggers `.github/workflows/release.yml`, which builds the bundle and attaches it to a GitHub Release. No npm publish — the release asset *is* the artifact. The workflow's last step prints the versioned URL in the job summary and log.
 - Hosts consume it with a tag-pinned stylesheet link, e.g. `https://github.com/KinPeter/pkcds/releases/download/v1.0.0/pkcds.css`. The asset filename is stable (`pkcds.css`); the version lives in the tag, so hosts pin an exact version and never upgrade implicitly.
+- Ritual: push the branch **first**, then the tag (`git push origin main && git push origin v1.0.0`). Pushing both together in one `git push origin --tags` once left the tag push silent — the tag event was evaluated before the branch update was visible. If a tag push is ever silent, the reset is to delete and re-push the tag: `git push origin :refs/tags/v1.0.0 && git push origin v1.0.0`.
 
 ## Structure
 
